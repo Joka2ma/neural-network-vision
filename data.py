@@ -15,3 +15,29 @@ def generate_horizontal_line():
     img[row_index,:] =1
     
     return img
+
+def generate_image_dataset(samples_per_class=100):
+    """
+    Generates flattened 8x8 training images and corresponding labels.
+    Labels:
+        0 = blank
+        1 = horizontal_line
+    """
+    
+    genarators = [generate_blank,
+                  generate_horizontal_line
+                  
+                
+                
+    ]
+    
+    X = []
+    y = []
+    
+    for label, genator in enumerate(genarators):
+        for _ in range(samples_per_class):
+            img = genator().flatten()
+            X.append(img)
+            y.append(label)
+            
+    return np.array(X),np.array(y)
